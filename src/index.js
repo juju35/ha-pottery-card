@@ -1,0 +1,9 @@
+import "./card-picker.js";
+import "./pottery/i18n/strings.js";
+import "./pottery/model.js";
+import "./pottery/styles.js";
+import "./pottery/scene.js";
+import "./pottery/card.js";
+import "./pottery/mini.js";
+import "./pottery/editor.js";
+import "./pottery/register.js";

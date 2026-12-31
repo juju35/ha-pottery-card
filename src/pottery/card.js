@@ -34,12 +34,32 @@ export class PotteryCard extends HTMLElement {
   setConfig(config) {
     this._config = normalizeConfig(config);
     this._content = null;
+    this._hassSig = null;
+    this._kilnIds = null;
     if (this._config.zoom === false) this.open = false;
     this._render();
   }
 
+  _kilnSources(h) {
+    const cfg = this._config;
+    const explicit = [cfg.temperature_entity, cfg.energy_entity, cfg.power_entity].filter(Boolean);
+    if (explicit.length || cfg.temperature != null) return explicit;
+    const now = Date.now();
+    if (!this._kilnIds || this._kilnReg !== h?.entities || now - this._kilnAt >= 5000) {
+      this._kilnReg = h?.entities;
+      this._kilnAt = now;
+      this._kilnIds = Object.keys(h?.states || {}).filter((id) => /(kiln|four|pottery)/i.test(id));
+    }
+    return this._kilnIds;
+  }
+
   set hass(hass) {
     this._hass = hass;
+    if (!this._config) return;
+    const ids = this._kilnSources(hass);
+    const sig = [hass?.language, Boolean(hass?.themes?.darkMode), ...ids.map((id) => hass?.states?.[id])];
+    if (this._hassSig && sig.length === this._hassSig.length && sig.every((v, i) => v === this._hassSig[i])) return;
+    this._hassSig = sig;
     this._render();
   }
 

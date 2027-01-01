@@ -21,7 +21,7 @@ export function potteryScene({ layout, night, tone, animate, uid }) {
   const pulse = animate && hot ? `<animate attributeName="opacity" values="1;0.45;1" dur="1.5s" repeatCount="indefinite"/>` : "";
 
   if (layout === "schedule") {
-    return `<svg class="scene" viewBox="0 0 520 90" preserveAspectRatio="xMaxYMid slice" aria-hidden="true">
+    return `<svg class="scene" viewBox="0 0 520 90" preserveAspectRatio="xMaxYMax slice" aria-hidden="true">
       <rect width="520" height="82" fill="${night ? "#1d1b1a" : "#f5efe9"}"/>
       <g transform="translate(335,18)">
         <rect width="140" height="54" rx="4" fill="${night ? "#262321" : "#ffffff"}" stroke="#a8a29e" stroke-width="1"/>
@@ -33,7 +33,7 @@ export function potteryScene({ layout, night, tone, animate, uid }) {
   }
 
   if (layout === "energy") {
-    return `<svg class="scene" viewBox="0 0 520 90" preserveAspectRatio="xMaxYMid slice" aria-hidden="true">
+    return `<svg class="scene" viewBox="0 0 520 90" preserveAspectRatio="xMaxYMax slice" aria-hidden="true">
       <rect width="520" height="82" fill="${night ? "#1b2024" : "#eef2f5"}"/>
       <g transform="translate(358,18)">
         <rect x="0" y="14" width="44" height="46" rx="4" fill="#475569"/>
@@ -46,7 +46,7 @@ export function potteryScene({ layout, night, tone, animate, uid }) {
     </svg>`;
   }
 
-  return `<svg class="scene" viewBox="0 0 520 90" preserveAspectRatio="xMaxYMid slice" aria-hidden="true">
+  return `<svg class="scene" viewBox="0 0 520 90" preserveAspectRatio="xMaxYMax slice" aria-hidden="true">
     <defs>
       <pattern id="${id("bk")}" width="24" height="8" patternUnits="userSpaceOnUse">
         <rect width="24" height="8" fill="${night ? "#3b2c25" : "#a87e62"}"/>

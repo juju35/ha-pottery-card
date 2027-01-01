@@ -10,7 +10,7 @@ const hasDist = existsSync(new URL("pottery-card.js", distDir));
 let server;
 let baseUrl;
 const browser = hasDist
-  ? await chromium.launch({ headless: true, args: ["--disable-partial-raster"] }).catch((err) => {
+  ? await chromium.launch({ headless: true, executablePath: process.env.CHROMIUM_PATH, args: ["--disable-partial-raster"] }).catch((err) => {
       if (process.env.CI) throw err;
       return null;
     })
@@ -49,6 +49,15 @@ const SAMPLE_CONFIG = {
   temperature_entity: "sensor.kiln_temp",
   phase: "ramp",
   energy: 28.4,
+  schedule: [
+    { type: "ramp", rate: 150, target: 1220, active: true },
+    { type: "hold", target: 1220, hold: 15 },
+    { type: "cooling", rate: 80, target: 100 },
+  ],
+  firings: [
+    { name: "Glaze", peak: 1222, kwh: 31.4 },
+    { name: "Bisque", peak: 1000, kwh: 22.8 },
+  ],
 };
 
 test("renders all 3 layouts, mini-card zoom, and preserves scroll & DOM on invisible decimal updates", { skip: !browser && "no Chromium" }, async () => {

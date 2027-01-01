@@ -126,17 +126,16 @@ export class PotteryCard extends CardBase {
     const sub = [k.cone, temps && `${temps} ${k.tempUnit}`].filter(Boolean).join(" · ") || this._t("no_data");
     const pillTxt = this._t(`phase_${k.phase}`);
 
-    const header = `<header class="banner${night ? " night" : ""}${cfg.illustration ? "" : " plain"} tone-${k.tone}">
-      ${cfg.illustration ? `${potteryScene({ layout: cfg.layout, night, tone: k.tone, animate: this._animate, uid: this._uid })}<div class="scrim"></div>` : ""}
-      <div class="head">
+    const look = `banner${night ? " night" : ""}${cfg.illustration ? "" : " plain"} tone-${k.tone}`;
+    const art = cfg.illustration ? `${potteryScene({ layout: cfg.layout, night, tone: k.tone, animate: this._animate, uid: this._uid })}<div class="scrim"></div>` : "";
+    const head = `<div class="head">
         <div class="badge">${svgPath(PT_ICONS.kiln)}</div>
         <div class="titles">
           <div class="trow"><span class="name">${esc(title)}</span><span class="pill"><span class="dot"></span>${esc(pillTxt)}</span></div>
           <div class="sub">${esc(sub)}</div>
         </div>
       </div>
-      ${this.mini && cfg.zoom ? zoomButton(this.open, (key) => this._t(key)) : ""}
-    </header>`;
+      ${this.mini && cfg.zoom ? zoomButton(this.open, (key) => this._t(key)) : ""}`;
 
     let body = "";
     if (!this.mini || this.open) {
@@ -144,6 +143,6 @@ export class PotteryCard extends CardBase {
       body = `<div class="body">${inner}</div>`;
     }
 
-    this._fill(`${dark ? "dark" : ""} tone-${k.tone}`.trim(), `${header}${body}`);
+    this._fill(`${dark ? "dark" : ""} tone-${k.tone}`.trim(), { look, art, head, body });
   }
 }

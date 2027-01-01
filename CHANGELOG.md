@@ -4,7 +4,7 @@
 
 ### Features
 - **Pottery Kiln card (`custom:pottery-card`)** with three layouts: kiln and curve (`kiln`), firing schedule (`schedule`), energy and history (`energy`).
-- **Pottery Kiln Mini card (`custom:pottery-mini-card`)**: the illustrated header alone, and a button that unfolds the full card.
+- **Pottery Kiln Mini card (`custom:pottery-mini-card`)**: the illustrated header alone, and a button that unfolds the full card; a click anywhere else folds it back.
 - **Real readings only**: the curve is the history of your sensor; without one, no curve is drawn.
 - **In your units**: degrees of the sensor, currency of Home Assistant.
 - **Visual editor** for both cards, light and dark themes, 22 languages.

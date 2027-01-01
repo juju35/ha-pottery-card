@@ -29,4 +29,5 @@ export default {
   theme_auto: "Automat (urmează tema)",
   theme_day: "Zi",
   theme_night: "Noapte",
+  no_data: "Fără date",
 };

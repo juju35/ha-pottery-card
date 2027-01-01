@@ -29,4 +29,5 @@ export default {
   theme_auto: "Automatic (follows the theme)",
   theme_day: "Day",
   theme_night: "Night",
+  no_data: "No data",
 };

@@ -29,4 +29,5 @@ export default {
   theme_auto: "Samodejno (sledi temi)",
   theme_day: "Dan",
   theme_night: "Noč",
+  no_data: "Ni podatkov",
 };

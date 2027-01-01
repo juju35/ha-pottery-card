@@ -29,4 +29,5 @@ export default {
   theme_auto: "Automātiski (seko tēmai)",
   theme_day: "Diena",
   theme_night: "Nakts",
+  no_data: "Nav datu",
 };

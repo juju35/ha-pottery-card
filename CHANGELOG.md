@@ -3,6 +3,8 @@
 ## 1.0.0 - 2026-12-31
 
 ### Features
-- **Pottery Kiln card (`custom:pottery-card`) and mini card (`custom:pottery-mini-card`)**: compare kiln temperature against the firing schedule through ramps, holds and cooling, and review energy use.
-- **Three selectable layouts (`layout`)**: `kiln`, `schedule` and `energy` with matching 90 px day/night illustrated headers.
-- **Visual editor and 22 languages**: English bundled, 21 languages split on demand.
+- **Pottery Kiln card (`custom:pottery-card`)** with three layouts: kiln and curve (`kiln`), firing schedule (`schedule`), energy and history (`energy`).
+- **Pottery Kiln Mini card (`custom:pottery-mini-card`)**: the illustrated header alone, and a button that unfolds the full card.
+- **Real readings only**: the curve is the history of your sensor; without one, no curve is drawn.
+- **In your units**: degrees of the sensor, currency of Home Assistant.
+- **Visual editor** for both cards, light and dark themes, 22 languages.

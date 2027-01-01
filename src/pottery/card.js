@@ -2,7 +2,7 @@ import { CardBase, esc } from "./base.js";
 import { dayHistory } from "./history.js";
 import { PT_ICONS, potteryScene, svgPath, zoomButton } from "./scene.js";
 import { PT_CSS } from "./styles.js";
-import { findKiln, kilnData, normalizeConfig } from "./model.js";
+import { findKiln, heatOf, kilnData, normalizeConfig } from "./model.js";
 
 // The points of the history of a sensor, drawn over their own span.
 const curvePoints = (points, x, y) => {
@@ -127,7 +127,7 @@ export class PotteryCard extends CardBase {
     const pillTxt = this._t(`phase_${k.phase}`);
 
     const look = `banner${night ? " night" : ""}${cfg.illustration ? "" : " plain"} tone-${k.tone}`;
-    const art = cfg.illustration ? `${potteryScene({ layout: cfg.layout, night, tone: k.tone, animate: this._animate, uid: this._uid })}<div class="scrim"></div>` : "";
+    const art = cfg.illustration ? `${potteryScene({ night, uid: this._uid, degrees: k.temp == null ? "" : `${Math.round(k.temp)}°`, heat: heatOf(k), phase: k.phase, animate: this._animate })}<div class="scrim"></div>` : "";
     const head = `<div class="head">
         <div class="badge">${svgPath(PT_ICONS.kiln)}</div>
         <div class="titles">

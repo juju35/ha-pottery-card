@@ -175,7 +175,7 @@ try {
 
   // The animation, stepped frame by frame over one cycle: it loops cleanly whatever the speed of the machine.
   const FPS = 10;
-  const PERIOD = 1.5;
+  const PERIOD = 3;
   for (const dark of [false, true]) {
     await mount({ tag: "pottery-card", config: { ...MOCK_CFG, layout: "kiln" }, dark });
     const dir = mkdtempSync(join(tmpdir(), "frames-"));

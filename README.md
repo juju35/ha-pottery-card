@@ -31,6 +31,7 @@ Compare the temperature of the kiln with the firing schedule through ramps, hold
 - Visual editor for both cards
 - Light and dark themes, `prefers-reduced-motion` honoured (everything stays still)
 - 22 languages, those of Home Assistant; English is used for the others
+- **A header that follows the firing**: the ware in the kiln goes from clay to white hot, and the door is shut while the kiln rests
 - No external dependency: the scenes and the icons are drawn in SVG
 
 ### Pottery Kiln

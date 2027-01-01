@@ -3,7 +3,7 @@ import { test } from "node:test";
 import * as csstree from "css-tree";
 import { mod } from "./source.mjs";
 
-const { PT_CSS, potteryScene } = mod;
+const { PT_CSS, heatOf, potteryScene } = mod;
 
 test("all CSS rules parse cleanly with css-tree", () => {
   const errors = [];
@@ -35,17 +35,28 @@ test("charter: no filled buttons, 10 px tiles, 90 px banner, 40 px badge", () =>
   assert.ok(buttonTransparent && hoverTintOk && tileRadiusOk && bannerHeightOk && badgeSizeOk);
 });
 
-test("scenes render for all 3 layouts in day and night without round halos", () => {
-  for (const layout of ["kiln", "schedule", "energy"]) {
-    for (const night of [false, true]) {
-      const svg = potteryScene({ layout, night, tone: "firing", animate: true, uid: "t1" });
-      assert.ok(svg.includes('viewBox="0 0 520 90"'));
-      assert.ok(!svg.includes("radialGradient"));
-    }
+test("the scene is drawn by day and by night, without round halos, and with ids of its own", () => {
+  for (const night of [false, true]) {
+    const state = { night, degrees: "980°", heat: 3, phase: "ramp", animate: true };
+    const svg = potteryScene({ ...state, uid: "t1" });
+    assert.ok(svg.includes('viewBox="0 0 520 90"') && svg.includes('id="t1sky"'));
+    assert.ok(!svg.includes("radialGradient"));
+    assert.ok(!/undefined|NaN|@/.test(svg));
+    assert.ok(!potteryScene({ ...state, uid: "t2" }).includes('"t1'));
   }
+});
+
+test("the scene follows what the card knows", () => {
+  const scene = (state) => potteryScene({ night: false, uid: "t1", degrees: "980°", heat: 3, phase: "ramp", animate: true, ...state });
+  assert.ok(scene().includes(">980°</text>") && scene({ degrees: "" }).includes(">—</text>"));
+  assert.equal(new Set([0, 1, 2, 3, 4].map((heat) => scene({ heat }))).size, 5);
+  assert.ok(!scene({ phase: "idle", heat: 0 }).includes("<animate"), "the door is shut");
+  assert.notEqual(scene({ phase: "complete", heat: 0 }), scene({ phase: "cooling", heat: 0 }));
+  assert.deepEqual([null, 20, 600, 800, 1000, 1220].map((temp) => heatOf({ temp, tempUnit: "°C" })), [0, 0, 1, 2, 3, 4]);
+  assert.equal(heatOf({ temp: 1832, tempUnit: "°F" }), 3);
 });
 
 test("the ground bar keeps one plain colour: the veil behind the title stops above it", () => {
   const veil = mod.PT_CSS.match(/\.banner \.scrim \{([^}]*)\}/)[1];
-  assert.match(veil, /inset: 0 0 max\(8px, 1\.539cqw\)/);
+  assert.match(veil, /inset: 0 0 8px;/);
 });

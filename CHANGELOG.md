@@ -8,3 +8,4 @@
 - **Real readings only**: the curve is the history of your sensor; without one, no curve is drawn.
 - **In your units**: degrees of the sensor, currency of Home Assistant.
 - **Visual editor** for both cards, light and dark themes, 22 languages.
+- **A header that follows the firing**: the ware in the kiln goes from clay to white hot, and the door is shut while the kiln rests.

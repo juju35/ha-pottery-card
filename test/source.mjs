@@ -19,6 +19,7 @@ export {
   kilnData,
   normalizeConfig,
   potteryScene,
+  heatOf,
   PT_CSS,
   STRINGS,
   PotteryCard,

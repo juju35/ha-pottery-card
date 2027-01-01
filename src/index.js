@@ -4,6 +4,7 @@ import "./pottery/base.js";
 import "./pottery/history.js";
 import "./pottery/model.js";
 import "./pottery/styles.js";
+import "./pottery/scene-kit.js";
 import "./pottery/scene.js";
 import "./pottery/card.js";
 import "./pottery/mini.js";

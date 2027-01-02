@@ -49,3 +49,9 @@ test("editing the configuration invalidates discovery immediately", () => {
   assert.deepEqual(card._watched(), before);
   assert.ok(card._foundAt > 0);
 });
+
+test("automatic phase uses the same threshold in Fahrenheit and Celsius", () => {
+  const hass = { config: { unit_system: { temperature: "°F" } } };
+  assert.equal(mod.kilnData(hass, { temperature: 212 }).phase, "idle");
+  assert.equal(mod.kilnData(hass, { temperature: 320 }).phase, "ramp");
+});

@@ -34,11 +34,12 @@ export function kilnData(hass, config = {}) {
   const energy = config.energy_entity ? num(stateOf(config.energy_entity)?.state) : num(config.energy);
   const given = String(stateOf(config.phase_entity)?.state ?? config.phase ?? "").toLowerCase();
   // Without its phase, a hot kiln is taken as firing.
-  const phase = PHASES.has(given) ? given : temp != null && temp > 150 ? "ramp" : "idle";
+  const tempUnit = sensor?.attributes?.unit_of_measurement || hass?.config?.unit_system?.temperature || "°C";
+  const phase = PHASES.has(given) ? given : temp != null && toCelsius(temp, tempUnit) > 150 ? "ramp" : "idle";
   return {
     temp,
     temperatureEntity: config.temperature_entity || null,
-    tempUnit: sensor?.attributes?.unit_of_measurement || hass?.config?.unit_system?.temperature || "°C",
+    tempUnit,
     targetTemp: num(config.target_temp),
     cone: config.cone || "",
     phase,
@@ -53,8 +54,10 @@ export function kilnData(hass, config = {}) {
 }
 
 // The colour of the ware in the header, from 0 (cold) to 4: clay starts to glow at about 500 °C.
+const toCelsius = (temp, unit) => (/F/i.test(unit) ? (temp - 32) / 1.8 : temp);
+
 export function heatOf({ temp, tempUnit }) {
-  const celsius = /F/i.test(tempUnit) ? (temp - 32) / 1.8 : temp;
+  const celsius = toCelsius(temp, tempUnit);
   return temp == null ? 0 : [500, 750, 950, 1150].filter((step) => celsius >= step).length;
 }
 

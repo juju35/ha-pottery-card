@@ -1,5 +1,11 @@
 # Changelog
 
+## Unreleased
+
+### Fixes
+- After a change in the editor, the card no longer stays empty for a few seconds
+- Without its phase, a kiln in °F is taken as firing from the same temperature as one in °C
+
 ## 1.0.0 - 2026-12-31
 
 ### Features

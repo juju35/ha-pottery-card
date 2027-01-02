@@ -53,9 +53,9 @@ export function kilnData(hass, config = {}) {
   };
 }
 
-// The colour of the ware in the header, from 0 (cold) to 4: clay starts to glow at about 500 °C.
 const toCelsius = (temp, unit) => (/F/i.test(unit) ? (temp - 32) / 1.8 : temp);
 
+// The colour of the ware in the header, from 0 (cold) to 4: clay starts to glow at about 500 °C.
 export function heatOf({ temp, tempUnit }) {
   const celsius = toCelsius(temp, tempUnit);
   return temp == null ? 0 : [500, 750, 950, 1150].filter((step) => celsius >= step).length;

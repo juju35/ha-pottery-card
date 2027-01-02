@@ -36,3 +36,16 @@ test("« four » is not a kiln, and nothing is made up", () => {
   assert.deepEqual([k.temp, k.targetTemp, k.energy, k.costPerKwh, k.cone], [null, null, null, null, ""]);
   assert.deepEqual([k.schedule, k.firings, k.actualCurve], [[], [], []]);
 });
+
+test("editing the configuration invalidates discovery immediately", () => {
+  const card = Object.create(mod.PotteryCard.prototype);
+  card._render = () => {};
+  const hass = { entities: {}, states: {} };
+  card.setConfig({});
+  card.hass = hass;
+  const before = card._watched();
+  card.setConfig({ title: "Updated" });
+  card.hass = hass;
+  assert.deepEqual(card._watched(), before);
+  assert.ok(card._foundAt > 0);
+});
